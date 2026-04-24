@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "moonpiece-media-worker",
+  "name": "mov",
   "main": "worker/src/index.ts",
   "compatibility_date": "2026-04-23",
   "observability": {
