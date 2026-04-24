@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f5efe6;
+  --foreground: #1e1b16;
+  --surface: rgba(255, 248, 238, 0.84);
+  --surface-strong: rgba(255, 248, 238, 0.94);
+  --stroke: rgba(78, 56, 30, 0.12);
+  --muted: #746858;
+  --accent: #ff7c52;
+  --accent-soft: #ffd399;
+  --panel-shadow: 0 24px 80px rgba(61, 40, 19, 0.12);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-stroke: var(--stroke);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-space-grotesk);
+  --font-mono: var(--font-ibm-plex-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(255, 213, 164, 0.72), transparent 28%),
+    radial-gradient(circle at top right, rgba(255, 124, 82, 0.18), transparent 24%),
+    linear-gradient(180deg, #f8f1e8 0%, #f5efe6 42%, #f0e9df 100%);
+  color: var(--foreground);
+  font-family: var(--font-space-grotesk), sans-serif;
+}
+
+::selection {
+  background: rgba(255, 124, 82, 0.2);
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 8px, 0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 124, 82, 0.18);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(255, 124, 82, 0);
+  }
+}
+
+@keyframes typingCursor {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes toastRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.glass-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--stroke);
+  background: var(--surface);
+  box-shadow: var(--panel-shadow);
+  backdrop-filter: blur(18px);
+}
+
+.glass-panel::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.38),
+    transparent 28%,
+    transparent 72%,
+    rgba(255, 255, 255, 0.16)
+  );
+  content: "";
+  pointer-events: none;
+}
+
+.floating-panel {
+  animation: drift 8s ease-in-out infinite;
+}
+
+.signal-ring {
+  animation: pulseGlow 2.4s ease-out infinite;
+}
+
+.typing-cursor::after {
+  display: inline-block;
+  width: 0.08rem;
+  height: 0.92rem;
+  margin-left: 0.3rem;
+  background: currentColor;
+  content: "";
+  vertical-align: -0.1rem;
+  animation: typingCursor 1.1s steps(1, end) infinite;
+}
+
+.toast-card {
+  animation: toastRise 220ms ease-out;
+}

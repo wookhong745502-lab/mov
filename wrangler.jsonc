@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "moonpiece-media-worker",
+  "main": "worker/src/index.ts",
+  "compatibility_date": "2026-04-23",
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "ALLOWED_ORIGIN": "http://localhost:3000",
+    "FAL_MODEL_ID": "fal-ai/flux-pro/v1.1",
+    "FISH_MODEL_ID": "s2-pro",
+    "R2_BUCKET_NAME": "mov"
+  },
+  "r2_buckets": [
+    {
+      "binding": "ASSETS_BUCKET",
+      "bucket_name": "mov"
+    }
+  ]
+}
